@@ -11,6 +11,9 @@ import io.netty.handler.timeout.ReadTimeoutHandler;
 import net.minecraft.network.Connection;
 import net.minecraft.network.ConnectionProtocol;
 import net.minecraft.network.DisconnectionDetails;
+//? if >=26.4 {
+/*import net.minecraft.network.ServerConnectionDetails;
+*///?}
 import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.network.protocol.ping.ClientboundPongResponsePacket;
 import net.minecraft.network.protocol.ping.ServerboundPingRequestPacket;
@@ -24,6 +27,7 @@ import net.minecraft.Util;
 //?}
 
 import java.net.InetAddress;
+import java.net.InetSocketAddress;
 import java.net.UnknownHostException;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.ThreadPoolExecutor;
@@ -62,7 +66,12 @@ public class TestPing {
         }
         pingDestination = connection;
 
+        //? if <26.4 {
         connection.initiateServerboundStatusConnection(ip, port, new ClientStatusPacketListener() {
+        //?} else {
+        /*connection.initiateServerboundStatusConnection(
+                ServerConnectionDetails.plain(new InetSocketAddress(ip, port)), new ClientStatusPacketListener() {
+        *///?}
             private boolean successful;
 
             @Override
@@ -129,7 +138,6 @@ public class TestPing {
                         ChannelPipeline pipeline = channel.pipeline().addLast("timeout",
                                 new ReadTimeoutHandler(30));
 
-                        // added before configureSerialization so the mixin sees it and skips this channel
                         pipeline.addFirst(proxy.getHandler());
 
                         Connection.configureSerialization(pipeline, PacketFlow.CLIENTBOUND, false, null);

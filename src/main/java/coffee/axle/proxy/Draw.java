@@ -28,8 +28,10 @@ final class Draw {
     static void widget(GuiGraphics g, EditBox box, int mouseX, int mouseY, float partialTicks) {
         //? if <26 {
         box.render(g, mouseX, mouseY, partialTicks);
-        //?} else {
+        //?} else if <26.4 {
         /*box.extractWidgetRenderState(g, mouseX, mouseY, partialTicks);
+        *///?} else {
+        /*box.extractWidgetRenderState(g);
         *///?}
     }
 }

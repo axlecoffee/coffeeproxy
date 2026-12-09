@@ -133,7 +133,10 @@ public class GuiProxyList extends Screen {
     //? if <26 {
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks) {
         super.render(guiGraphics, mouseX, mouseY, partialTicks);
-    //?} else {
+    //?} else if >=26.4 {
+    /*public void extractRenderState(GuiGraphics guiGraphics) {
+        super.extractRenderState(guiGraphics);
+    *///?} else {
     /*public void extractRenderState(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks) {
         super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
     *///?}
@@ -280,7 +283,15 @@ public class GuiProxyList extends Screen {
             drawRow(guiGraphics);
         }
         //?}
-        //? if >=26 {
+        //? if >=26.4 {
+        /*@Override
+        public void extractContent(GuiGraphics guiGraphics, boolean hovering) {
+            this.rowLeft = this.getX();
+            this.rowTop = this.getY();
+            this.rowWidth = this.getWidth();
+            drawRow(guiGraphics);
+        }
+        *///?} else if >=26 {
         /*@Override
         public void extractContent(GuiGraphics guiGraphics, int mouseX, int mouseY, boolean hovering,
                 float partialTicks) {

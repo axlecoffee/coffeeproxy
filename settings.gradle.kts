@@ -4,7 +4,7 @@
 
 pluginManagement {
     repositories {
-		mavenLocal()
+		//mavenLocal()
 		maven("https://maven.axle.coffee/releases")
 		mavenCentral()
 		gradlePluginPortal()
@@ -17,12 +17,12 @@ pluginManagement {
 }
 
 plugins {
-    id("net.fabricmc.fabric-loom") version "1.16.1" apply false
-    id("net.fabricmc.fabric-loom-remap") version "1.16.1" apply false
+    id("net.fabricmc.fabric-loom") version "1.19.7" apply false
+    id("net.fabricmc.fabric-loom-remap") version "1.19.7" apply false
     id("dev.architectury.loom") version "1.14.473" apply false
-    kotlin("jvm") version "2.3.10" apply false
-    kotlin("plugin.serialization") version "2.3.10" apply false
-    id("coffee.axle.blahaj") version "3.3.1"
+    kotlin("jvm") version "2.5.0" apply false
+    kotlin("plugin.serialization") version "2.5.0" apply false
+    id("coffee.axle.blahaj") version "3.4.1"
     id("dev.kikugie.stonecutter") version "0.9.8"
 }
 
@@ -51,5 +51,6 @@ blahaj {
         mc("26.1.2", "fabric")
         mc("26.2", "fabric")
         mc("26.3", "fabric")
+        mc("26.4", "fabric")
     }
 }

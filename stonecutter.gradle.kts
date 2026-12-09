@@ -15,8 +15,6 @@ stonecutter parameters {
             replace("RenderType::guiTextured", "RenderPipelines.GUI_TEXTURED")
             replace("net.minecraft.client.renderer.RenderType", "net.minecraft.client.renderer.RenderPipelines")
         }
-        // keys are anchored to code context: bare "Identifier" would eat "SPDX-License-Identifier"
-        // and bare "System.currentTimeMillis()" collides with the version-independent calls in Proxy
         string(current.parsed >= "1.21.11") {
             replace("net.minecraft.resources.ResourceLocation", "net.minecraft.resources.Identifier")
             replace("ResourceLocation sprite = ResourceLocation.withDefaultNamespace", "Identifier sprite = Identifier.withDefaultNamespace")
@@ -28,6 +26,10 @@ stonecutter parameters {
         }
         string(current.parsed >= "26.2") {
             replace("Minecraft.getInstance().setScreen", "Minecraft.getInstance().gui.setScreen")
+        }
+        string(current.parsed >= "26.4") {
+            replace("net.minecraft.client.renderer.RenderPipelines", "net.minecraft.client.gui.GuiPipeline")
+            replace("RenderPipelines.GUI_TEXTURED", "GuiPipeline.TEXTURED")
         }
     }
 }

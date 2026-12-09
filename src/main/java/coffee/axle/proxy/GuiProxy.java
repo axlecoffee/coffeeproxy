@@ -90,7 +90,13 @@ public class GuiProxy extends Screen {
     //? if <26 {
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks) {
         super.render(guiGraphics, mouseX, mouseY, partialTicks);
-    //?} else {
+    //?} else if >=26.4 {
+    /*public void extractRenderState(GuiGraphics guiGraphics) {
+        super.extractRenderState(guiGraphics);
+        // 26.4 hooks carry no mouse state, widgets track their own hover
+        int mouseX = 0, mouseY = 0;
+        float partialTicks = 0.0F;
+    *///?} else {
     /*public void extractRenderState(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks) {
         super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
     *///?}
